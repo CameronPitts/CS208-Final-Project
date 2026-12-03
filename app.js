@@ -5,6 +5,7 @@ const createError = require('http-errors');
 
 
 const indexRouter = require('./routes/index');
+const commentsRouter = require('./routes/comments');
 //add more handlers here
 
 const app = express();
@@ -19,6 +20,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(dbMiddleware);
 app.use('/', indexRouter);
+app.use('/api/comments', commentsRouter);
 //add more routes here
 
 // catch 404 and forward to error handler
@@ -29,6 +31,7 @@ app.use(function(req, res, next) {
 // error handler
 app.use(function(err, req, res, next) {
   // set locals, only providing error in development
+  console.error('Request failed:', req.method, req.originalUrl, err);
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
