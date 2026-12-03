@@ -1,7 +1,21 @@
 doctype html
-html
+html(lang='en')
   head
-    title= title
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title= title ? title + ' | Downtown Donuts' : 'Downtown Donuts'
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
-    block content
+    a.skip-link(href='#main') Skip to main content
+    header.site-header
+      a.brand(href='/') Downtown Donuts
+      nav(aria-label='Main navigation')
+        ul
+          li: a(href='/') Home
+          li: a(href='/menu') Menu
+          li: a(href='/about') About Us
+          li: a(href='/comments') Comments
+    main#main
+      block content
+    footer.site-footer
+      p &copy; Downtown Donuts. Family-owned since 1992.
