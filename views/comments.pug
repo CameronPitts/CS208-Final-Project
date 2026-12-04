@@ -2,4 +2,27 @@ extends layout
 
 block content
   h1 Customer Comments
-  p replace!!!!
+  p.lead Tried something you loved? Tell us and your fellow donut fans about it.
+
+  section.comment-form-section(aria-labelledby='form-title')
+    h2#form-title Leave a comment 
+    form#comment-form(novalidate)
+    div.field
+      label(for='name') Your Name 
+      input#name(type='text', name='name', autocomplete='name', required)
+    div.field
+      label(for='message') Your Comment 
+      textarea#message(name='message', rows='4', maxlength='500', required)
+    button.btn.btn-solid(type='submit') Post Comment 
+    p#form-status(role='status', aria-live='polite')
+
+  section(aria-labelledby='list-title')
+    h2#list-title What people are saying 
+    p#list-status(role='status', aria-live='polite')
+    ul#comment-list.comment-list 
+    nav#pagination.pagination(aria-label='Comment pages', hidden)
+    button#prev-page.btn.btn-solid(type='button') Previous 
+    span#page-info 
+    button#next-page.btn.btn-solid(type='button') Next 
+  
+  script(src='/javascripts/comments.js', defer)
