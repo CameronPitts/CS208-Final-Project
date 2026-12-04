@@ -1,5 +1,54 @@
 extends layout
 
 block content
-  h1 About Us
-  p replace!!!!
+  article
+    header.about-header
+      p.hero-eyebrow Family-owned since 1992
+      h1 Our Story
+      p.lead Downtown Donuts has been serving the downtown community fresh donuts and locally roasted coffee for over three decades.
+
+    section(aria-labelledby='beginnings-title')
+      h2#beginnings-title How it started
+      p in 1992, our founders opened a tiny shop on Main street in Boise Idaho with only one oven, a few recipes and one goal in mind: to make the best donuts in Boise. Before long, people started lining up before the sun rose, and the donuts became a downtown tradition.
+      p Over three decades later, the same family is still behind the counter, baking fresh and delicious donuts every morning.
+
+    section(aria-labelledby='values-title')
+      h2#values-title What we care about
+      ul.menu-grid
+        li.menu-item
+          h3 Made fresh
+          p Every donut is handcrafted each morning. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        li.menu-item
+          h3 Locally roasted
+          p Our coffee comes from local roasters. Sed do eiusmod tempor incididunt ut labore et dolore.
+        li.menu-item
+          h3 Family first
+          p Three decades of regulars have become part of the family. Ut enim ad minim veniam, quis nostrud.
+
+    section(aria-labelledby='visit-title')
+      h2#visit-title Visit us
+      div.visit-grid
+        div
+          h3 Hours
+          dl.hours
+            dt Monday to Friday
+            dd 6 AM to 6 PM
+            dt Saturday and Sunday
+            dd 7 AM to 4 PM
+        div
+          h3 Find us
+          address
+            | Downtown Donuts
+            br
+            | 123 Main Street, Downtown
+            br
+            a(href='tel:5558675309') (555) 867-5309
+          p
+            a(href='mailto:catering@downtowndonuts.com') catering@downtowndonuts.com
+
+    section.menu-callout(aria-labelledby='cta-title')
+      h2#cta-title Come hungry
+      p Browse the menu or order for delivery.
+      p.hero-actions
+        a.btn.btn-solid(href='/menu') See the menu
+        a.btn.btn-solid(href='/comments') Read what customers say
