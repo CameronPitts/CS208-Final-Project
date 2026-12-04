@@ -1,5 +1,18 @@
 extends layout
 
 block content
-  h1 Welcome to Downtown Donuts
-  p replace!!!!
+  section.hero(aria-labelledby='hero-title')
+    p.hero-eyebrwo Family-owned since 1992
+    h1#hero-title.script Downtown Donuts
+    p.hero-text Fresh donuts and hot coffee, made with care in the heart of downtown.
+    div.hero-actions 
+      a.btn(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer')
+      a.btn(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer')
+      a.btn.btn-ghost(href='/menu') View the menu 
+
+    section.intro(aria-labelledby='intro-title')
+      h2#intro-title Baked fresh every morning 
+      p Bakers are up before the sun, rolling, frying and glazing every donut by hand. By the time the downtown crowd wakes up, the first batch is warm and waiting.
+      p Pair your favorite with a cup of locally roasted coffee, or take a dozen to share. Whether you're grabbing breakfast on the way to work or treating your family on Saturday, there is always a seat for you.
+      p 
+        a(href='/about') Read our story
