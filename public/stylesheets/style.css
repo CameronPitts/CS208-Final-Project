@@ -88,7 +88,63 @@ main {
   color: var(--color-seasalt);
   border-top: 3px solid var(--color-saffron);
 }
-.site-footer p { margin: 0; }
+.site-footer p { 
+  margin: 0; 
+}
+
+.lead { 
+  font-size: 1.1rem; 
+}
+
+.field { 
+  margin-bottom: 1rem; 
+}
+
+.field label { 
+  display: block; margin-bottom: 0.25rem; 
+}
+
+.field input, .field textarea {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--color-black);
+  background: #fff;
+  border: 2px solid var(--color-green);
+}
+
+.btn-solid {
+  background: var(--color-green);
+  color: var(--color-seasalt);
+}
+.btn-solid:hover {
+  background: var(--color-saffron);
+  color: var(--color-green);
+}
+.btn:disabled { 
+  opacity: 0.5; cursor: not-allowed; 
+}
+
+.comment-list { 
+  list-style: none; margin: 1.5rem 0; padding: 0; 
+}
+.comment {
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--color-saffron);
+}
+.comment h3 { margin: 0; font-size: 1.1rem; }
+.comment time { font-size: 0.85rem; font-style: italic; }
+.comment p { margin: 0.5rem 0 0; overflow-wrap: anywhere; }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.pagination[hidden] { 
+  display: none; 
+}
 
 @media (max-width: 600px) {
   .site-header { flex-direction: column; align-items: flex-start; }
