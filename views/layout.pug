@@ -4,11 +4,15 @@ html(lang='en')
     meta(charset='utf-8')
     meta(name='viewport', content='width=device-width, initial-scale=1')
     title= title ? title + ' | Downtown Donuts' : 'Downtown Donuts'
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital@0;1&display=swap', rel='stylesheet')
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
     a.skip-link(href='#main') Skip to main content
     header.site-header
-      a.brand(href='/') Downtown Donuts
+      a.brand(href='/')
+        img(src='/images/Logo.png', alt='Downtown Donuts, since 1992. Go to home page', width='180')
       nav(aria-label='Main navigation')
         ul
           li: a(href='/') Home
