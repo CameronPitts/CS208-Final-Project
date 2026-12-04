@@ -2,4 +2,69 @@ extends layout
 
 block content
   h1 Our Menu
-  p replace!!!!
+  p.lead Everything is made fresh each morning, so favorites can sell out. Come early.
+  p
+    a(href='/downtown_donuts_menu.pdf', download) Download the printable menu (PDF)
+
+  section(aria-labelledby='donuts-title')
+    h2#donuts-title Signature Donuts
+    p.section-note Handcrafted fresh every morning
+    ul.menu-grid
+      each d in donuts
+        li.menu-item
+          div.menu-item-head
+            h3= d.name
+            span.price= d.price
+          p= d.desc
+    div.menu-callout
+      h3 Donut Holes
+      p Glazed, chocolate, or cinnamon sugar. Mix and match flavors!
+      p.price-line Half dozen $4.50 &nbsp;|&nbsp; Dozen $7.99
+
+  section(aria-labelledby='coffee-title')
+    h2#coffee-title Coffee
+    p.section-note Locally roasted beans, always fresh
+    div.table-wrap
+      table.coffee-table
+        caption.visually-hidden Coffee prices by size
+        thead
+          tr
+            th(scope='col') Drink
+            th(scope='col') Small
+            th(scope='col') Medium
+            th(scope='col') Large
+        tbody
+          each c in coffee
+            tr
+              th(scope='row')
+                = c.name
+                span.coffee-desc= c.desc
+              each p in c.prices
+                td= p || 'n/a'
+    p.addons
+      strong Add-ons:
+      |  Extra shot +$0.75 | Flavored syrup +$0.50 | Oat / Almond / Soy milk +$0.60 | Whipped cream +$0.50 | Cold foam +$0.75
+
+  section(aria-labelledby='other-title')
+    h2#other-title Other Drinks
+    ul.simple-list
+      each d in otherDrinks
+        li
+          span= d.name
+          span.price= d.price
+
+  section(aria-labelledby='breakfast-title')
+    h2#breakfast-title Breakfast Bites
+    ul.simple-list
+      each b in breakfast
+        li
+          span= b.name
+          span.price= b.price
+
+  section.menu-callout(aria-labelledby='order-title')
+    h2#order-title Order online
+    p.hero-actions
+      a.btn.btn-solid(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer') UberEats
+      a.btn.btn-solid(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer') DoorDash
+      a.btn.btn-solid(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer') GrubHub
+    p Catering available! Call (555) 867-5309 or email catering@downtowndonuts.com
