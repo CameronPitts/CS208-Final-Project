@@ -10,6 +10,9 @@
     var currentPage = 1;
     var totalPages = 1;
 
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var submitting = false;
+
     // The server stores escaped text, so decode it to plain text and
     // insert it with textContent so it can never run as HTML.
     function decode(str) {
@@ -76,12 +79,15 @@
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
+        if (submitting) return;
         var name = form.elements.name.value.trim();
         var message = form.elements.message.value.trim();
         if (!name || !message) {
             formStatus.textContent = 'Please enter both your name and a comment.';
             return;
         }
+        submitting = true;
+        submitBtn.disabled = true;
         formStatus.textContent = 'Posting...';
         fetch('/api/comments', {
             method: 'POST',
@@ -104,6 +110,10 @@
                 formStatus.textContent = offline
                     ? "We couldn't reach the server. Please try again in a moment."
                     : err.message;
+            })
+            .finally(function () {
+                submitting = false;
+                submitBtn.disabled = false;
             });
     });
 
