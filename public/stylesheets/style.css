@@ -393,6 +393,48 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--color-gray);
 }
 
+.about-header {
+  text-align: center;
+}
+
+.about-header h1 {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: var(--color-green);
+}
+
+.about-header .lead {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.visit-grid h3 {
+  margin-top: 0;
+}
+
+.hours {
+  margin: 0;
+}
+
+.hours dt {
+  font-weight: 700;
+}
+
+.hours dd {
+  margin: 0 0 0.75rem;
+}
+
+address {
+  font-style: normal;
+}
+
 @media (max-width: 600px) {
   .site-header {
     flex-direction: column;
